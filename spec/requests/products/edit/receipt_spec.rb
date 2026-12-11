@@ -59,10 +59,10 @@ describe("Product Edit Receipt Tab", type: :system, js: true) do
         page.evaluate_script("typeof window.releaseOldReceiptPreview === 'function'")
       end
       fill_in "Custom message", with: "The newest receipt message"
-      in_preview { expect(page).to have_text("The newest receipt message") }
+      in_receipt_preview { expect(page).to have_text("The newest receipt message") }
       page.execute_script("window.releaseOldReceiptPreview()")
       wait_for_ajax
-      in_preview { expect(page).to have_text("The newest receipt message") }
+      in_receipt_preview { expect(page).to have_text("The newest receipt message") }
       expect(product.reload.custom_receipt_text).to be_nil
     ensure
       page.driver.browser.execute_cdp("Page.removeScriptToEvaluateOnNewDocument", identifier: script.fetch("identifier")) if script
@@ -74,7 +74,7 @@ describe("Product Edit Receipt Tab", type: :system, js: true) do
       fill_in "Button text", with: "Access Content Now!"
       fill_in "Custom message", with: "Thank you for your purchase, we hope you enjoy it!"
 
-      in_preview do
+      in_receipt_preview do
         expect(page).to have_text("Access Content Now!")
         expect(page).to have_text("Thank you for your purchase, we hope you enjoy it!")
       end

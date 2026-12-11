@@ -11,6 +11,10 @@ module PreviewBoxHelpers
     end
   end
 
+  def in_receipt_preview(&block)
+    in_preview { within_frame(find("iframe[title='Receipt preview']"), &block) }
+  end
+
   def expect_current_step(step)
     if step === :product_preview
       expect(page).to have_selector(".product-main")

@@ -77,4 +77,27 @@ export const useReceiptPreview = () => {
   return preview;
 };
 
-export const ReceiptPreview = ({ html }: { html: string }) => <div dangerouslySetInnerHTML={{ __html: html }} />;
+// The preview is a whole email document, and Premailer keeps its `body` rule in a <style> tag. Rendered
+// into the page, that rule restyled the editor around it, so it renders in its own document instead.
+export const ReceiptPreview = ({ html }: { html: string }) => {
+  const [height, setHeight] = React.useState(0);
+  const observer = React.useRef<ResizeObserver | null>(null);
+  React.useEffect(() => () => observer.current?.disconnect(), []);
+
+  return (
+    <iframe
+      title="Receipt preview"
+      sandbox="allow-same-origin"
+      srcDoc={html}
+      className="block w-full border-0"
+      style={{ height }}
+      onLoad={(event) => {
+        observer.current?.disconnect();
+        const body = event.currentTarget.contentDocument?.body;
+        if (!body) return;
+        observer.current = new ResizeObserver(() => setHeight(body.scrollHeight));
+        observer.current.observe(body);
+      }}
+    />
+  );
+};

@@ -77,8 +77,8 @@ export const useReceiptPreview = () => {
   return preview;
 };
 
-// The preview is a whole email document, and Premailer keeps its `body` rule in a <style> tag. Rendered
-// into the page, that rule restyled the editor around it, so it renders in its own document instead.
+// A whole email document: Premailer keeps its `body` rule in a <style> tag, so it renders in its own
+// document to keep that rule off the editor.
 export const ReceiptPreview = ({ html }: { html: string }) => {
   const [height, setHeight] = React.useState(0);
   const observer = React.useRef<ResizeObserver | null>(null);
